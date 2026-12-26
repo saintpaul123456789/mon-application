@@ -37,13 +37,11 @@ input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd
 <div class="sub">Les meilleures offres d'emploi à Kinshasa</div>
 <div class="phone">📞 +243 964 441 086</div>
 </header>
-
 <div class="stats">
 <div class="stat"><b id="count">0</b><span>Offres actives</span></div>
 <div class="stat"><b id="favCount">0</b><span>Favoris ❤️</span></div>
 <div class="stat"><b>24h/24</b><span>Réponse rapide</span></div>
 </div>
-
 <div class="form" id="formBox">
 <h3>📝 Publier une offre</h3>
 <input id="titre" placeholder="Poste ex: Vendeuse">
@@ -51,11 +49,10 @@ input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd
 <select id="cat"><option>Vente</option><option>Transport</option><option>Restauration</option><option>Ménage</option><option>Sécurité</option><option>Autre</option></select>
 <input id="salaire" placeholder="Salaire ex: 150$">
 <input id="commune" placeholder="Commune ex: Gombe">
-<textarea id="desc" placeholder="Description"></textarea>
+<textarea id="description" placeholder="Description"></textarea>
 <input id="wa" placeholder="WhatsApp ex: 243964441086">
 <button class="yellow" onclick="publier()">Publier l'offre ✅</button>
 </div>
-
 <div class="wrap"><input id="search" placeholder="🔍 Rechercher chauffeur, vendeuse..." oninput="render()"></div>
 <div class="filters">
 <button class="active" onclick="setCat('Tous',this)">Tous</button>
@@ -67,14 +64,12 @@ input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd
 <button onclick="setCat('Favoris',this)">❤️ Favoris</button>
 </div>
 <div id="liste"><p style="text-align:center">Chargement...</p></div>
-
 <div class="nav">
 <button onclick="setCat('Tous',document.querySelector('.filters button'));window.scrollTo(0,0)">🏠<br>Accueil</button>
 <button onclick="toggleForm()">➕<br>Publier</button>
 <button onclick="setCat('Favoris',document.querySelectorAll('.filters button')[6])">❤️<br>Favoris</button>
 <button onclick="window.open('https://wa.me/243964441086')">💬<br>WhatsApp</button>
 </div>
-
 <script>
 const db=window.supabase.createClient('https://dxevvxkvxutehfxstjpt.supabase.co','sb_publishable_o_AKN6e4OfuhV3e9hUmjqQ_KwsWAAWj');
 let offres=[],cat='Tous',favs=JSON.parse(localStorage.getItem('favs')||'[]');
@@ -101,7 +96,7 @@ liste.innerHTML=f.length?f.map(o=>`
 <span class="badge">✅ Disponible</span>
 <div class="meta">🏢 ${o.entreprise||''} • ${o.cat||''}<br>📍 ${o.commune||'Kinshasa'}</div>
 <div class="price">${o.salaire||''}</div>
-<p style="color:#555">${o.desc||''}</p>
+<p style="color:#555">${o.description||''}</p>
 <div class="btns">
 <a class="wa" href="https://wa.me/${o.wa||'243964441086'}?text=${encodeURIComponent('Bonjour, je postule pour: '+o.titre)}">📲 Postuler</a>
 <a class="call" href="tel:+243964441086">📞 Appeler</a>
@@ -109,7 +104,7 @@ liste.innerHTML=f.length?f.map(o=>`
 }
 async function publier(){
 if(!titre.value){alert('Mets le poste');return;}
-const {error}=await db.from('jobs').insert({titre:titre.value,entreprise:entreprise.value,cat:cat.value,salaire:salaire.value,commune:commune.value,desc:desc.value,wa:wa.value});
+const {error}=await db.from('jobs').insert({titre:titre.value,entreprise:entreprise.value,cat:cat.value,salaire:salaire.value,commune:commune.value,description:description.value,wa:wa.value});
 if(error)alert('Erreur: '+error.message);
 else{alert('Offre publiée ✅');formBox.style.display='none';charger();}
 }
