@@ -1,90 +1,118 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kinshasa Job Alarme</title>
+<title>KINSHASA JOB ALARME</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{margin:0;font-family:Arial;background:#111827;color:white;text-align:center;padding-bottom:85px}
-.logo{width:110px;height:110px;background:#2563eb;border-radius:50%;margin:35px auto 15px;font-size:60px;font-weight:bold;line-height:110px}
-h1{font-size:29px;margin:10px}
-button{background:#2563eb;color:white;border:0;padding:14px 26px;border-radius:12px;font-size:17px;width:92%}
-.page{display:none;padding:20px}.page.active{display:block}
-.card{background:white;color:black;border-radius:14px;padding:16px;margin:14px 0;text-align:left}
-.card a{display:block;background:#22c55e;color:white;text-align:center;padding:11px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
-input,select,textarea{width:92%;padding:13px;margin:7px 0;border-radius:10px;border:0;font-size:16px;box-sizing:border-box}
-.menu{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex}
-.menu div{flex:1;padding:12px 2px;font-size:13px;cursor:pointer}
-.menu b{display:block;font-size:22px}
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#f2f2f2;padding-bottom:85px}
+header{background:#111;color:white;padding:18px 15px;position:sticky;top:0}
+.logo{font-size:22px;font-weight:900}.logo span{color:#FFD700}
+.sub{color:#bbb;font-size:12px;margin:4px 0}
+.phone{background:#FFD700;color:black;display:inline-block;padding:5px 10px;border-radius:20px;font-weight:bold;font-size:12px}
+.stats{display:flex;gap:10px;margin:12px}
+.stat{flex:1;background:white;border-radius:12px;padding:12px;text-align:center}
+.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:#777}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;font-size:15px}
+.wrap{padding:0 12px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:10px 12px}
+.filters button{white-space:nowrap;padding:9px 14px;border:1px solid #ddd;background:white;border-radius:20px}
+.filters button.active{background:#111;color:white}
+.card{background:white;margin:12px;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.top{height:8px;background:#FFD700}.body{padding:15px}
+.badge{background:#e7ffe7;color:#0a7a0a;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.meta{color:#666;font-size:13px;line-height:1.6;margin-top:8px}
+.price{font-size:22px;font-weight:900;margin:10px 0}
+.btns{display:flex;gap:8px;margin-top:12px}
+.wa{flex:2;text-align:center;background:#25D366;color:white;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
+.call{flex:1;text-align:center;background:#111;color:white;padding:12px;border-radius:10px;text-decoration:none}
+.yellow{width:100%;background:#FFD700;border:0;padding:14px;border-radius:10px;font-weight:bold;font-size:16px}
+.form{background:white;margin:12px;padding:16px;border-radius:16px;display:none}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #eee;padding:10px}
+.nav button{flex:1;border:0;background:none;font-size:13px;font-weight:bold}
+.heart{float:right;font-size:22px;background:none;border:0}
 </style></head><body>
+<header>
+<div class="logo">KINSHASA <span>JOB ALARME</span> 🔔</div>
+<div class="sub">Les meilleures offres d'emploi à Kinshasa</div>
+<div class="phone">📞 +243 964 441 086</div>
+</header>
 
-<div id="accueil" class="page active">
-<div class="logo">S</div>
-<h1>Bonjour Saintpaul !</h1>
-<p>Bienvenue dans Kinshasa Job Alarme 🔔</p>
-<p>Appuie sur un menu en bas 👇</p>
+<div class="stats">
+<div class="stat"><b id="count">0</b><span>Offres actives</span></div>
+<div class="stat"><b id="favCount">0</b><span>Favoris ❤️</span></div>
+<div class="stat"><b>24h/24</b><span>Réponse rapide</span></div>
 </div>
 
-<div id="offres" class="page">
-<h1>💼 Offres d'emploi</h1>
-<div id="liste">Chargement...</div>
-</div>
-
-<div id="employeur" class="page">
-<h1>🏢 Employeur</h1>
-<p>Publier une offre</p>
-<input id="titre" placeholder="Poste recherché *">
-<input id="entreprise" placeholder="Nom de l'entreprise">
+<div class="form" id="formBox">
+<h3>📝 Publier une offre</h3>
+<input id="titre" placeholder="Poste ex: Vendeuse">
+<input id="entreprise" placeholder="Entreprise">
+<select id="cat"><option>Vente</option><option>Transport</option><option>Restauration</option><option>Ménage</option><option>Sécurité</option><option>Autre</option></select>
+<input id="salaire" placeholder="Salaire ex: 150$">
 <input id="commune" placeholder="Commune ex: Gombe">
-<input id="salaire" placeholder="Salaire ex: 180$">
-<select id="cat"><option>Commerce</option><option>Transport</option><option>Restauration</option><option>Bureau</option><option>Autre</option></select>
 <textarea id="desc" placeholder="Description"></textarea>
 <input id="wa" placeholder="WhatsApp ex: 243964441086">
-<button onclick="publier()">Publier l'offre</button>
+<button class="yellow" onclick="publier()">Publier l'offre ✅</button>
 </div>
 
-<div id="contact" class="page">
-<h1>📞 Contact</h1>
-<p>Kinshasa Job Alarme</p>
-<p>Nous ne demandons jamais d'argent pour postuler ✅</p>
-<a href="https://wa.me/243964441086"><button>Écrire sur WhatsApp</button></a>
+<div class="wrap"><input id="search" placeholder="🔍 Rechercher chauffeur, vendeuse..." oninput="render()"></div>
+<div class="filters">
+<button class="active" onclick="setCat('Tous',this)">Tous</button>
+<button onclick="setCat('Vente',this)">🛍️ Vente</button>
+<button onclick="setCat('Transport',this)">🚕 Transport</button>
+<button onclick="setCat('Restauration',this)">🍽️ Restauration</button>
+<button onclick="setCat('Ménage',this)">🧹 Ménage</button>
+<button onclick="setCat('Sécurité',this)">🛡️ Sécurité</button>
+<button onclick="setCat('Favoris',this)">❤️ Favoris</button>
 </div>
+<div id="liste"><p style="text-align:center">Chargement...</p></div>
 
-<div class="menu">
-<div onclick="show('accueil')"><b>🏠</b>Accueil</div>
-<div onclick="show('offres')"><b>💼</b>Offres</div>
-<div onclick="show('employeur')"><b>🏢</b>Employeur</div>
-<div onclick="show('contact')"><b>📞</b>Contact</div>
+<div class="nav">
+<button onclick="setCat('Tous',document.querySelector('.filters button'));window.scrollTo(0,0)">🏠<br>Accueil</button>
+<button onclick="toggleForm()">➕<br>Publier</button>
+<button onclick="setCat('Favoris',document.querySelectorAll('.filters button')[6])">❤️<br>Favoris</button>
+<button onclick="window.open('https://wa.me/243964441086')">💬<br>WhatsApp</button>
 </div>
 
 <script>
-const db=window.supabase.createClient(
-'https://dxevvxkvxutehfxstjpt.supabase.co',
-'sb_publishable_o_AKN6e4OfuhV3e9hUmjqQ_KwsWAAWj'
-);
-function show(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-if(id=='offres')charger();
-window.scrollTo(0,0);
-}
+const db=window.supabase.createClient('https://dxevvxkvxutehfxstjpt.supabase.co','sb_publishable_o_AKN6e4OfuhV3e9hUmjqQ_KwsWAAWj');
+let offres=[],cat='Tous',favs=JSON.parse(localStorage.getItem('favs')||'[]');
+function toggleForm(){formBox.style.display=formBox.style.display=='block'?'none':'block';window.scrollTo(0,0)}
+function setCat(c,b){cat=c;document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');render()}
+function fav(id){favs=favs.includes(id)?favs.filter(x=>x!=id):[...favs,id];localStorage.setItem('favs',JSON.stringify(favs));render()}
 async function charger(){
 const {data,error}=await db.from('jobs').select('*').order('created_at',{ascending:false});
-if(error){liste.innerHTML='Erreur: '+error.message;return;}
-if(!data.length){liste.innerHTML='<p>Aucune offre pour le moment.<br>Va dans Employeur pour publier la première.</p>';return;}
-liste.innerHTML=data.map(j=>`
-<div class="card"><b>${j.titre||''}</b>
-<p>🏢 ${j.entreprise||''}<br>📍 ${j.commune||''}<br>💰 ${j.salaire||''}</p>
-<p>${j.desc||''}</p>
-<a href="https://wa.me/${j.wa||'243964441086'}">Postuler sur WhatsApp</a></div>`).join('');
+if(error){liste.innerHTML='<p style="text-align:center">Erreur: '+error.message+'</p>';return;}
+offres=data;render();
+}
+function render(){
+let q=search.value.toLowerCase();
+let f=offres.filter(o=>{
+if(cat=='Favoris')return favs.includes(o.id);
+if(cat!='Tous'&&o.cat!=cat)return false;
+return ((o.titre||'')+(o.entreprise||'')+(o.commune||'')).toLowerCase().includes(q);
+});
+count.textContent=offres.length;favCount.textContent=favs.length;
+liste.innerHTML=f.length?f.map(o=>`
+<div class="card"><div class="top"></div><div class="body">
+<button class="heart" onclick="fav(${o.id})">${favs.includes(o.id)?'❤️':'🤍'}</button>
+<h3 style="margin:0">${o.titre||''}</h3>
+<span class="badge">✅ Disponible</span>
+<div class="meta">🏢 ${o.entreprise||''} • ${o.cat||''}<br>📍 ${o.commune||'Kinshasa'}</div>
+<div class="price">${o.salaire||''}</div>
+<p style="color:#555">${o.desc||''}</p>
+<div class="btns">
+<a class="wa" href="https://wa.me/${o.wa||'243964441086'}?text=${encodeURIComponent('Bonjour, je postule pour: '+o.titre)}">📲 Postuler</a>
+<a class="call" href="tel:+243964441086">📞 Appeler</a>
+</div></div></div>`).join(''):'<p style="text-align:center;padding:30px">Aucune offre ici.<br>Appuie sur ➕ Publier</p>';
 }
 async function publier(){
 if(!titre.value){alert('Mets le poste');return;}
-const {error}=await db.from('jobs').insert({
-titre:titre.value,entreprise:entreprise.value,commune:commune.value,
-salaire:salaire.value,cat:cat.value,desc:desc.value,wa:wa.value
-});
+const {error}=await db.from('jobs').insert({titre:titre.value,entreprise:entreprise.value,cat:cat.value,salaire:salaire.value,commune:commune.value,desc:desc.value,wa:wa.value});
 if(error)alert('Erreur: '+error.message);
-else{alert('Offre publiée ✅');show('offres');}
+else{alert('Offre publiée ✅');formBox.style.display='none';charger();}
 }
+charger();
 </script>
 </body></html>
