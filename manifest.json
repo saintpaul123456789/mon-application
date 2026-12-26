@@ -1,16 +1,20 @@
 {
-  "name": "Kinshasa Job Alarme",
-  "short_name": "Job Alarme",
-  "start_url": "./",
+  "name": "KJA - Kinshasa Jeunesse Active",
+  "short_name": "KJA",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#111111",
-  "theme_color": "#111111",
+  "background_color": "#0a1f44",
+  "theme_color": "#0a1f44",
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111111'/><text x='50' y='68' font-size='55' text-anchor='middle'>🔔</text></svg>",
+      "src": "image.jpg",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/jpeg"
+    },
+    {
+      "src": "image%20(1).jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
     }
   ]
 }
