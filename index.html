@@ -1,20 +1,90 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mon Application</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%232563eb'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>S</text></svg>">
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinshasa Job Alarme</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial;text-align:center;padding:40px;background:#f0f6ff}
-.logo{width:110px;height:110px;background:#2563eb;color:white;border-radius:50%;font-size:64px;font-weight:bold;line-height:110px;margin:0 auto 20px}
-button{background:#2563eb;color:white;border:none;padding:15px 30px;font-size:18px;border-radius:12px}
-</style>
-</head>
-<body>
+body{margin:0;font-family:Arial;background:#111827;color:white;text-align:center;padding-bottom:85px}
+.logo{width:110px;height:110px;background:#2563eb;border-radius:50%;margin:35px auto 15px;font-size:60px;font-weight:bold;line-height:110px}
+h1{font-size:29px;margin:10px}
+button{background:#2563eb;color:white;border:0;padding:14px 26px;border-radius:12px;font-size:17px;width:92%}
+.page{display:none;padding:20px}.page.active{display:block}
+.card{background:white;color:black;border-radius:14px;padding:16px;margin:14px 0;text-align:left}
+.card a{display:block;background:#22c55e;color:white;text-align:center;padding:11px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
+input,select,textarea{width:92%;padding:13px;margin:7px 0;border-radius:10px;border:0;font-size:16px;box-sizing:border-box}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex}
+.menu div{flex:1;padding:12px 2px;font-size:13px;cursor:pointer}
+.menu b{display:block;font-size:22px}
+</style></head><body>
+
+<div id="accueil" class="page active">
 <div class="logo">S</div>
 <h1>Bonjour Saintpaul !</h1>
-<p>Bienvenue dans mon application.</p>
-<button onclick="alert('Bravo !')">Appuie ici</button>
-</body>
-</html>
+<p>Bienvenue dans Kinshasa Job Alarme 🔔</p>
+<p>Appuie sur un menu en bas 👇</p>
+</div>
+
+<div id="offres" class="page">
+<h1>💼 Offres d'emploi</h1>
+<div id="liste">Chargement...</div>
+</div>
+
+<div id="employeur" class="page">
+<h1>🏢 Employeur</h1>
+<p>Publier une offre</p>
+<input id="titre" placeholder="Poste recherché *">
+<input id="entreprise" placeholder="Nom de l'entreprise">
+<input id="commune" placeholder="Commune ex: Gombe">
+<input id="salaire" placeholder="Salaire ex: 180$">
+<select id="cat"><option>Commerce</option><option>Transport</option><option>Restauration</option><option>Bureau</option><option>Autre</option></select>
+<textarea id="desc" placeholder="Description"></textarea>
+<input id="wa" placeholder="WhatsApp ex: 243964441086">
+<button onclick="publier()">Publier l'offre</button>
+</div>
+
+<div id="contact" class="page">
+<h1>📞 Contact</h1>
+<p>Kinshasa Job Alarme</p>
+<p>Nous ne demandons jamais d'argent pour postuler ✅</p>
+<a href="https://wa.me/243964441086"><button>Écrire sur WhatsApp</button></a>
+</div>
+
+<div class="menu">
+<div onclick="show('accueil')"><b>🏠</b>Accueil</div>
+<div onclick="show('offres')"><b>💼</b>Offres</div>
+<div onclick="show('employeur')"><b>🏢</b>Employeur</div>
+<div onclick="show('contact')"><b>📞</b>Contact</div>
+</div>
+
+<script>
+const db=window.supabase.createClient(
+'https://dxevvxkvxutehfxstjpt.supabase.co',
+'sb_publishable_o_AKN6e4OfuhV3e9hUmjqQ_KwsWAAWj'
+);
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id=='offres')charger();
+window.scrollTo(0,0);
+}
+async function charger(){
+const {data,error}=await db.from('jobs').select('*').order('created_at',{ascending:false});
+if(error){liste.innerHTML='Erreur: '+error.message;return;}
+if(!data.length){liste.innerHTML='<p>Aucune offre pour le moment.<br>Va dans Employeur pour publier la première.</p>';return;}
+liste.innerHTML=data.map(j=>`
+<div class="card"><b>${j.titre||''}</b>
+<p>🏢 ${j.entreprise||''}<br>📍 ${j.commune||''}<br>💰 ${j.salaire||''}</p>
+<p>${j.desc||''}</p>
+<a href="https://wa.me/${j.wa||'243964441086'}">Postuler sur WhatsApp</a></div>`).join('');
+}
+async function publier(){
+if(!titre.value){alert('Mets le poste');return;}
+const {error}=await db.from('jobs').insert({
+titre:titre.value,entreprise:entreprise.value,commune:commune.value,
+salaire:salaire.value,cat:cat.value,desc:desc.value,wa:wa.value
+});
+if(error)alert('Erreur: '+error.message);
+else{alert('Offre publiée ✅');show('offres');}
+}
+</script>
+</body></html>
