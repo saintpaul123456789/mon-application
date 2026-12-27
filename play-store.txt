@@ -1,0 +1,32 @@
+NOM DE L'APPLICATION
+KJA - Offres d'emploi
+
+DESCRIPTION COURTE
+Trouvez un travail ou publiez une offre d'emploi facilement avec KJA.
+
+DESCRIPTION LONGUE
+KJA est une application d'offres d'emploi simple et rapide, créée pour aider les candidats et les employeurs à se rencontrer.
+
+Vous cherchez un travail ?
+Consultez les offres actives, voyez le salaire et la ville, puis contactez directement l'employeur.
+
+Vous cherchez un employé ?
+Publiez votre offre en quelques secondes : titre du travail, salaire, ville et numéro de contact. Vous pouvez supprimer votre offre à tout moment quand le poste est pris.
+
+Avec KJA :
+- Offres d'emploi actives
+- Recherche facile
+- Publication rapide d'une offre
+- Contact direct avec l'employeur
+- Suppression facile de votre offre
+
+KJA, le travail plus proche de vous.
+
+CATEGORIE
+Emploi
+
+LIEN DE CONFIDENTIALITE
+https://saintpaul123456789.github.io/mon-application/confidentialite.html
+
+SITE WEB
+https://saintpaul123456789.github.io/mon-application/
