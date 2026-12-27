@@ -101,15 +101,13 @@ liste.innerHTML=f.length?f.map(o=>`
 <div class="btns">
 <a class="wa" href="https://wa.me/${o.wa||'243964441086'}?text=${encodeURIComponent('Bonjour, je postule pour: '+o.titre)}">📲 Postuler</a>
 <a class="call" href="tel:+243964441086">📞 Appeler</a>
-</div></div></div>`).join(''):'<p style="text-align:center;padding:30px">Aucune offre ici.<br>Appuie sur ➕ Publier</p>';
+<div style="padding:0 15px 15px"><button onclick="supprimer('${o.id}')" style="width:100%;padding:10px;background:#dc2626;color:white;border:none;border-radius:8px;font-weight:bold">🗑 Supprimer l'offre</button></div></div></div></div>`).join(''):'<p style="text-align:center;padding:30px">Aucune offre ici.<br>Appuie sur ➕ Publier</p>';
 }
 async function publier(){
 if(!titre.value){alert('Mets le poste');return;}
 const {error}=await db.from('jobs').insert({titre:titre.value,entreprise:entreprise.value,cat:cat.value,salaire:salaire.value,commune:commune.value,description:description.value,wa:wa.value});
 if(error)alert('Erreur: '+error.message);
-else{alert('Offre publiée ✅');formBox.style.display='none';charger();}
-}
-charger();
+else{alert('Offre publiée ✅');formBox.style.display='none';  charger();}}async function supprimer(id){if(!confirm('Supprimer cette offre ?'))return;const {error}=await db.from('jobs').delete().eq('id',id);if(error)alert('Erreur: '+error.message);else{alert('Offre supprimée ✅');charger();}}charger();
 </script>
 </body></html>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
