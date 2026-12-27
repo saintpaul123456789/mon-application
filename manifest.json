@@ -1,6 +1,8 @@
 {
   "name": "KJA - Kinshasa Jeunesse Active",
-  "short_name": "KJA",
+  "short_name": "KJA","description": "Trouvez un travail ou publiez une offre d'emploi avec KJA.",
+"id": "./",
+"scope": "./",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0a1f44",
