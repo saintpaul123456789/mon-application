@@ -199,3 +199,12 @@ rwBtn.style.background='#f3f4f6';
 <script>
 rwBtn.style.bottom='64px';
 </script>
+<script>
+document.querySelectorAll('button,a').forEach(function(b){
+  if(b.textContent.includes('Postuler')||b.textContent.includes('Appeler')){
+    b.style.setProperty('animation','none','important');
+    b.style.setProperty('transform','none','important');
+    b.style.setProperty('transition','none','important');
+  }
+});
+</script>
