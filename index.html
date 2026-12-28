@@ -146,3 +146,22 @@ if(t.includes('supprimer')){if(localStorage.getItem('kja_admin')==='1'){b.style.
 });},500);
 document.addEventListener('click',function(e){if(e.target.innerText&&e.target.innerText.toLowerCase().includes('déconnecter')){e.preventDefault();e.stopPropagation();localStorage.removeItem('kja_admin');localStorage.removeItem('kja_current');document.body.innerHTML='<div style="text-align:center;padding:80px 20px;font-family:sans-serif"><h2>👋 Vous êtes déconnecté</h2><p>Merci d\'avoir utilisé Kinshasa Job Alarme</p><p>Vous pouvez fermer l\'application.</p></div>';setTimeout(()=>{window.close();},800);}},true);
 </script>
+<script>
+let sitesBtn=document.createElement('button');
+sitesBtn.innerText='🌐 Sites crédibles en ligne';
+sitesBtn.style.cssText='position:fixed;right:12px;bottom:85px;z-index:9999;background:#1d4ed8;color:#fff;border:none;border-radius:25px;padding:12px 16px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3)';
+let sitesBox=document.createElement('div');
+sitesBox.style.cssText='display:none;position:fixed;left:12px;right:12px;bottom:145px;z-index:9999;background:#fff;border-radius:16px;padding:16px;box-shadow:0 8px 25px rgba(0,0,0,.35);font-family:sans-serif;max-height:60vh;overflow:auto';
+sitesBox.innerHTML='<h3 style="margin:0 0 6px">🌐 Sites d\'emploi crédibles</h3><p style="margin:0 0 12px;font-size:13px;color:#555">Appuie sur un site pour voir les offres en ligne aujourd\'hui.</p>'
++'<a target="_blank" href="https://reliefweb.int/jobs" style="display:block;padding:12px;margin:8px 0;background:#eff6ff;border-radius:10px;color:#1d4ed8;font-weight:bold;text-decoration:none">ReliefWeb - ONG et ONU</a>'
++'<a target="_blank" href="https://unjobs.org/duty_stations/congo_democratic_republic_of_the" style="display:block;padding:12px;margin:8px 0;background:#eff6ff;border-radius:10px;color:#1d4ed8;font-weight:bold;text-decoration:none">UNjobs - Emplois RDC</a>'
++'<a target="_blank" href="https://www.emploi.cd/offres-emploi" style="display:block;padding:12px;margin:8px 0;background:#f0fdf4;border-radius:10px;color:#15803d;font-weight:bold;text-decoration:none">Emploi.cd - Offres en RDC</a>'
++'<a target="_blank" href="https://www.jobartis.com/offres-emploi" style="display:block;padding:12px;margin:8px 0;background:#f0fdf4;border-radius:10px;color:#15803d;font-weight:bold;text-decoration:none">Jobartis - Entreprises et ONG</a>'
++'<a target="_blank" href="https://congojob.cd" style="display:block;padding:12px;margin:8px 0;background:#fffbeb;border-radius:10px;color:#b45309;font-weight:bold;text-decoration:none">CongoJob - Humanitaire RDC</a>'
++'<a target="_blank" href="https://www.mediacongo.net/emplois.html" style="display:block;padding:12px;margin:8px 0;background:#fffbeb;border-radius:10px;color:#b45309;font-weight:bold;text-decoration:none">MediaCongo - Emplois</a>'
++'<a target="_blank" href="https://www.linkedin.com/jobs/search/?location=Kinshasa" style="display:block;padding:12px;margin:8px 0;background:#eff6ff;border-radius:10px;color:#1d4ed8;font-weight:bold;text-decoration:none">LinkedIn - Emplois à Kinshasa</a>'
++'<p style="margin:12px 0 0;font-size:13px;color:#b91c1c;font-weight:bold">⚠️ Ne payez jamais pour postuler. Un employeur sérieux ne demande pas de frais.</p>';
+sitesBtn.onclick=()=>{sitesBox.style.display=sitesBox.style.display==='none'?'block':'none';};
+document.body.appendChild(sitesBox);
+document.body.appendChild(sitesBtn);
+</script>
