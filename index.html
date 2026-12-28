@@ -114,3 +114,23 @@ else{alert('Offre publiée ✅');formBox.style.display='none';  charger();}}asyn
 </script>
 </body></html>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+<style>
+button{border-radius:12px!important;font-weight:700}
+#menuBtn{position:fixed;top:14px;right:14px;z-index:9999;background:#374151;color:#fff;border:0;width:46px;height:46px;font-size:24px}
+#menuPanel{position:fixed;top:0;right:-280px;width:260px;height:100%;background:#fff;z-index:10000;transition:.3s;box-shadow:-4px 0 20px rgba(0,0,0,.2);padding:20px}
+#menuPanel.open{right:0}
+#menuPanel button{width:100%;padding:14px;margin:8px 0;background:#f3f4f6;color:#111827;border:1px solid #d1d5db;text-align:left}
+body.sombre{background:#111827!important;color:#f9fafb!important}
+body.sombre #menuPanel{background:#1f2937;color:#fff}
+</style>
+<button id="menuBtn" onclick="document.getElementById('menuPanel').classList.toggle('open')">☰</button>
+<div id="menuPanel">
+<h3>⚙️ Paramètres</h3>
+<button onclick="document.body.classList.toggle('sombre')">🌙 Changer l'apparence</button>
+<button onclick="alert('Kinshasa Job Alarme - WhatsApp +243 964 441 086')">ℹ️ À propos</button>
+<button onclick="localStorage.clear();location.reload()">🚪 Se déconnecter</button>
+<button onclick="document.getElementById('menuPanel').classList.remove('open')">✖ Fermer</button>
+</div>
+<script>
+setInterval(()=>{document.querySelectorAll('button,a').forEach(b=>{let t=b.innerText.toLowerCase();if(t.includes('postuler')||t.includes('appeler')||t.includes('supprimer')){b.style.background='#4b5563';b.style.color='#fff';b.style.display='block';b.style.margin='10px auto';b.style.textAlign='center';b.style.padding='12px 20px';}})},1000);
+</script>
