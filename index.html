@@ -362,3 +362,12 @@ let msg='Bonjour KJA, je postule pour :\n'+kjaChoix+'\n\n1. Nom : '+nom+'\n2. Po
 window.open('https://wa.me/243964441086?text='+encodeURIComponent(msg));
 }
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.innerText.includes('Employeur : avoir')){
+b.style.color='red';
+}
+});
+},500);
+</script>
