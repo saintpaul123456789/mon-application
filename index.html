@@ -278,3 +278,61 @@ card.querySelector('.body').appendChild(btn);
 });
 },500);
 </script>
+<div id="kja-form" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;padding:20px;overflow:auto">
+<div style="background:#fff;border-radius:15px;padding:20px;max-width:450px;margin:auto">
+<h3 style="margin-top:0">📝 Remplis tes informations</h3>
+<p id="kja-poste" style="font-weight:bold"></p>
+<label>1. Nom :</label>
+<input id="kja-nom" style="width:100%;padding:11px;margin:5px 0 12px;border:1px solid #ccc;border-radius:8px">
+<label>2. Post-nom :</label>
+<input id="kja-postnom" style="width:100%;padding:11px;margin:5px 0 12px;border:1px solid #ccc;border-radius:8px">
+<label>3. Prénom :</label>
+<input id="kja-prenom" style="width:100%;padding:11px;margin:5px 0 12px;border:1px solid #ccc;border-radius:8px">
+<label>4. Sexe :</label>
+<select id="kja-sexe" style="width:100%;padding:11px;margin:5px 0 12px;border:1px solid #ccc;border-radius:8px">
+<option value="">Choisis</option>
+<option>Homme</option>
+<option>Femme</option>
+</select>
+<label>5. Âge :</label>
+<input id="kja-age" type="number" style="width:100%;padding:11px;margin:5px 0 12px;border:1px solid #ccc;border-radius:8px">
+<label>6. Adresse complète :</label>
+<input id="kja-adresse" style="width:100%;padding:11px;margin:5px 0 12px;border:1px solid #ccc;border-radius:8px">
+<label>7. Numéro :</label>
+<input id="kja-numero" type="tel" placeholder="Ex : 081..." style="width:100%;padding:11px;margin:5px 0 12px;border:1px solid #ccc;border-radius:8px">
+<button onclick="kjaEnvoyer()" style="width:100%;padding:13px;background:#0B6B3A;color:#fff;border:0;border-radius:10px;font-weight:bold">📲 Envoyer ma candidature</button>
+<button onclick="document.getElementById('kja-form').style.display='none'" style="width:100%;padding:12px;margin-top:10px;background:#eee;border:0;border-radius:10px">Annuler</button>
+</div>
+</div>
+<script>
+let kjaChoix='';
+setInterval(function(){
+document.querySelectorAll('.card').forEach(function(card){
+let btn=card.querySelector('.apply');
+if(!btn||btn.dataset.kja)return;
+btn.dataset.kja='1';
+btn.onclick=function(){
+let poste=card.querySelector('h3').innerText;
+let ent=card.querySelector('.meta').innerText;
+kjaChoix=poste+'\n'+ent;
+document.getElementById('kja-poste').innerText=poste;
+document.getElementById('kja-form').style.display='block';
+};
+});
+},500);
+function kjaEnvoyer(){
+let nom=document.getElementById('kja-nom').value.trim();
+let postnom=document.getElementById('kja-postnom').value.trim();
+let prenom=document.getElementById('kja-prenom').value.trim();
+let sexe=document.getElementById('kja-sexe').value;
+let age=document.getElementById('kja-age').value.trim();
+let adresse=document.getElementById('kja-adresse').value.trim();
+let numero=document.getElementById('kja-numero').value.trim();
+if(!nom||!postnom||!prenom||!sexe||!age||!adresse||!numero){
+alert('Remplis toutes les informations avant d\'envoyer.');
+return;
+}
+let msg='Bonjour KJA, je postule pour :\n'+kjaChoix+'\n\n1. Nom : '+nom+'\n2. Post-nom : '+postnom+'\n3. Prénom : '+prenom+'\n4. Sexe : '+sexe+'\n5. Âge : '+age+'\n6. Adresse complète : '+adresse+'\n7. Numéro : '+numero;
+window.open('https://wa.me/243964441086?text='+encodeURIComponent(msg));
+}
+</script>
