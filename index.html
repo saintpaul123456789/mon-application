@@ -336,3 +336,29 @@ let msg='Bonjour KJA, je postule pour :\n'+kjaChoix+'\n\n1. Nom : '+nom+'\n2. Po
 window.open('https://wa.me/243964441086?text='+encodeURIComponent(msg));
 }
 </script>
+<script>
+setInterval(function(){
+if(document.getElementById('kja-exp'))return;
+let btn=document.querySelector('#kja-form button');
+if(!btn)return;
+let bloc=document.createElement('div');
+bloc.innerHTML='<label>8. Expérience :</label><input id="kja-exp" placeholder="Ex : 2 ans comme vendeur" style="width:100%;padding:11px;margin:5px 0 12px;border:1px solid #ccc;border-radius:8px">';
+btn.parentNode.insertBefore(bloc,btn);
+},500);
+function kjaEnvoyer(){
+let nom=document.getElementById('kja-nom').value.trim();
+let postnom=document.getElementById('kja-postnom').value.trim();
+let prenom=document.getElementById('kja-prenom').value.trim();
+let sexe=document.getElementById('kja-sexe').value;
+let age=document.getElementById('kja-age').value.trim();
+let adresse=document.getElementById('kja-adresse').value.trim();
+let numero=document.getElementById('kja-numero').value.trim();
+let exp=document.getElementById('kja-exp').value.trim();
+if(!nom||!postnom||!prenom||!sexe||!age||!adresse||!numero||!exp){
+alert('Remplis toutes les informations avant d\'envoyer.');
+return;
+}
+let msg='Bonjour KJA, je postule pour :\n'+kjaChoix+'\n\n1. Nom : '+nom+'\n2. Post-nom : '+postnom+'\n3. Prénom : '+prenom+'\n4. Sexe : '+sexe+'\n5. Âge : '+age+'\n6. Adresse complète : '+adresse+'\n7. Numéro : '+numero+'\n8. Expérience : '+exp;
+window.open('https://wa.me/243964441086?text='+encodeURIComponent(msg));
+}
+</script>
