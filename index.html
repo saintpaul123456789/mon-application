@@ -255,3 +255,26 @@ d.innerHTML=d.innerHTML.replace('5 000 FC','5 000 FC ou 2 $');
 }
 });
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('div').forEach(function(d){
+if(d.innerHTML.includes('👔 Employeurs')&&d.innerHTML.includes('M-Pesa')){
+d.style.display='none';
+}
+});
+document.querySelectorAll('.card').forEach(function(card){
+if(card.querySelector('.kja-emp'))return;
+let poste=card.querySelector('h3')?card.querySelector('h3').innerText:'';
+let btn=document.createElement('button');
+btn.className='kja-emp';
+btn.innerText='👔 Employeur : avoir le numéro des candidats qui ont postulé';
+btn.style.cssText='width:100%;margin-top:10px;padding:12px;background:#111;color:#FFD700;border:0;border-radius:10px;font-weight:bold';
+btn.onclick=function(){
+alert('Pour avoir le numéro des candidats qui ont postulé, payez 5 000 FC ou 2 $ par M-Pesa au 081 146 7424, puis envoyez la preuve sur WhatsApp au 096 444 1086.');
+let msg='Bonjour KJA, je suis employeur pour le poste : '+poste+'\nJe veux avoir le numéro des candidats qui ont postulé.\nJe paie 5 000 FC ou 2 $ par M-Pesa au 081 146 7424. Voici ma preuve :';
+window.open('https://wa.me/243964441086?text='+encodeURIComponent(msg));
+};
+card.querySelector('.body').appendChild(btn);
+});
+},500);
+</script>
