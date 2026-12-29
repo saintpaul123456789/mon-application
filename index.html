@@ -209,3 +209,49 @@ document.querySelectorAll('button,a').forEach(function(b){
 });
 </script>
 <style>*{animation:none!important;transition:none!important}</style>
+<script>
+const KJA_WA='243964441086';
+let kjaBanner=document.createElement('div');
+kjaBanner.style.cssText='margin:12px;padding:14px;background:#111;color:#fff;border-radius:14px;font-size:14px;line-height:1.5';
+kjaBanner.innerHTML='<b style="color:#FFD700">👔 Employeurs</b><br>Pour recevoir le numéro d\'un candidat, payez <b>5 000 FC</b> par M-Pesa au <b>081 146 7424</b>, puis envoyez la preuve sur WhatsApp au 096 444 1086.';
+document.querySelector('.stats').after(kjaBanner);
+setInterval(function(){
+document.querySelectorAll('a.wa').forEach(function(a){
+if(a.dataset.kja)return;a.dataset.kja='1';
+let card=a.closest('.card');
+let poste=card?card.querySelector('h3').innerText:'';
+let infos=card?card.querySelector('.meta').innerText:'';
+let msg='Bonjour KJA, je postule pour : '+poste+'\n'+infos+'\n\nMon nom : \nMon numéro : \nMa commune : \nMon expérience : ';
+a.href='https://wa.me/'+KJA_WA+'?text='+encodeURIComponent(msg);
+a.innerText='📲 Postuler via KJA';
+});
+document.querySelectorAll('a.call').forEach(function(a){
+a.href='tel:+'+KJA_WA;a.innerText='📞 KJA';
+});
+},500);
+window.publier=async function(){
+let t=document.getElementById('titre').value.trim();
+let ent=document.getElementById('entreprise').value.trim();
+let categorie=document.getElementById('cat').value;
+let sal=document.getElementById('salaire').value.trim();
+let com=document.getElementById('commune').value.trim();
+let desc=document.getElementById('description').value.trim();
+let tel=document.getElementById('wa').value.trim();
+if(!t){alert('Mets le poste');return;}
+if(!tel){alert('Mets ton WhatsApp employeur');return;}
+const {error}=await db.from('jobs').insert({titre:t,entreprise:ent,cat:categorie,salaire:sal,commune:com,description:desc,wa:tel});
+if(error){alert('Erreur: '+error.message);return;}
+alert('Offre publiée ✅');
+document.getElementById('formBox').style.display='none';
+charger();
+let msg='Bonjour KJA, je suis employeur.\nPoste : '+t+'\nEntreprise : '+ent+'\nCommune : '+com+'\nMon WhatsApp : '+tel+'\nJe sais que pour recevoir le numéro d\'un candidat, je paierai 5 000 FC par M-Pesa au 081 146 7424.';
+window.open('https://wa.me/'+KJA_WA+'?text='+encodeURIComponent(msg));
+};
+</script>
+<script>
+document.querySelectorAll('div').forEach(function(d){
+if(d.innerHTML.includes('Employeurs')&&d.innerHTML.includes('5 000 FC')){
+d.innerHTML=d.innerHTML.replace('5 000 FC','5 000 FC ou 2 $');
+}
+});
+</script>
