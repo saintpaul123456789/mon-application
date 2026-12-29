@@ -132,14 +132,14 @@ body.sombre #menuPanel{background:#1f2937;color:#fff}
 <button onclick="document.getElementById('menuPanel').classList.remove('open')">✖ Fermer</button>
 </div>
 <script>
-setInterval(()=>{document.querySelectorAll('button,a').forEach(b=>{let t=b.innerText.toLowerCase();if(t.includes('postuler')||t.includes('appeler')||t.includes('supprimer')){b.style.background='#4b5563';b.style.color='#fff';b.style.display='block';b.style.margin='10px auto';b.style.textAlign='center';b.style.padding='12px 20px';}})},1000);
+//setInterval(()=>{document.querySelectorAll('button,a').forEach(b=>{let t=b.innerText.toLowerCase();if(t.includes('postuler')||t.includes('appeler')||t.includes('supprimer')){b.style.background='#4b5563';b.style.color='#fff';b.style.display='block';b.style.margin='10px auto';b.style.textAlign='center';b.style.padding='12px 20px';}})},1000);
 </script>
 <script>
 let adminBtn=document.createElement('button');
 adminBtn.innerText='🔐 Accès Admin';
 adminBtn.onclick=()=>{let c=prompt('Entre ton code Admin');if(c==='01949Papa'){localStorage.setItem('kja_admin','1');alert('✅ Mode Admin activé');}else{alert('Code incorrect');}};
 document.getElementById('menuPanel').appendChild(adminBtn);
-//setInterval(()=>{document.querySelectorAll('button,a').forEach(b=>{let t=b.innerText.toLowerCase();
+setInterval(()=>{document.querySelectorAll('button,a').forEach(b=>{let t=b.innerText.toLowerCase();
 if(t.includes('postuler')){b.style.background='#facc15';b.style.color='#111827';b.style.display='block';b.style.margin='10px auto';b.style.textAlign='center';b.style.padding='12px 20px';}
 if(t.includes('appeler')){b.style.background='#16a34a';b.style.color='#fff';b.style.display='block';b.style.margin='10px auto';b.style.textAlign='center';b.style.padding='12px 20px';}
 if(t.includes('supprimer')){if(localStorage.getItem('kja_admin')==='1'){b.style.background='#6b7280';b.style.color='#fff';b.style.display='block';b.style.margin='6px auto';b.style.textAlign='center';b.style.padding='6px 12px';b.style.fontSize='12px';b.style.width='auto';}else{b.style.display='none';}}
