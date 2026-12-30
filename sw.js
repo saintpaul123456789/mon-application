@@ -1,1 +1,1 @@
-self.addEventListener('fetch', e => {});
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");self.addEventListener('fetch', e => {});
