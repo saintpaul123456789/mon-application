@@ -112,7 +112,6 @@ const {error}=await db.from('jobs').insert({titre:titre.value,entreprise:entrepr
 if(error)alert('Erreur: '+error.message);
 else{alert('Offre publiée ✅');formBox.style.display='none';  charger();}}async function supprimer(id){if(!confirm('Supprimer cette offre ?'))return;const {error}=await db.from('jobs').delete().eq('id',id);if(error)alert('Erreur: '+error.message);else{alert('Offre supprimée ✅');charger();}}charger();
 </script>
-</body></html>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
 <style>
 button{border-radius:12px!important;font-weight:700}
