@@ -415,3 +415,159 @@ document.addEventListener('click', function(e){
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINSHASA JOB ALARME</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:#111827;color:#f9fafb;padding-bottom:80px}
+header{background:#000;color:#fff;padding:18px 15px 15px;position:sticky;top:0;z-index:10}
+header .logo{font-size:22px;font-weight:900;letter-spacing:.5px}
+header .logo span{color:#FFD700}
+header .sub{color:#bbb;font-size:12px;margin-top:4px}
+header .phone{background:#FFD700;color:#000;display:inline-block;padding:5px 10px;border-radius:20px;font-weight:800;font-size:12px;margin-top:8px}
+.stats{display:flex;gap:10px;margin:12px}
+.stat{flex:1;background:#1f2937;color:#fff;border:1px solid #374151;border-radius:12px;padding:12px;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.stat b{font-size:20px;display:block}
+.stat span{font-size:11px;color:#9ca3af}
+.actions{padding:0 12px;display:flex;gap:10px}
+.actions button{flex:1;padding:13px;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.btn-y{background:#FFD700;color:#000}
+.btn-b{background:#374151;color:#fff}
+.search-box{padding:12px}
+.search-box input{width:100%;padding:13px 14px;border:1px solid #374151;border-radius:12px;font-size:15px;background:#1f2937;color:#fff}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:0 12px 5px;scrollbar-width:none}
+.filters button{white-space:nowrap;padding:9px 14px;border:1px solid #374151;background:#1f2937;color:#fff;border-radius:20px;cursor:pointer}
+.filters button.active{background:#FFD700;color:#000;border-color:#FFD700}
+.sort{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9ca3af}
+.sort select{padding:8px;border-radius:8px;border:1px solid #374151;background:#1f2937;color:#fff}
+.card{background:#1f2937;color:#fff;margin:12px;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.4);border:1px solid #374151}
+.card-top{height:8px;background:#FFD700}
+.card-body{padding:15px}
+.top-row{display:flex;justify-content:space-between;align-items:start}
+.top-row h3{margin:0;font-size:17px;line-height:1.3;color:#fff}
+.heart{font-size:22px;cursor:pointer;background:none;border:0}
+.badge{display:inline-block;background:#064e3b;color:#a7f3d0;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:800;margin:8px 0}
+.badge2{background:#422006;color:#fde68a}
+.meta{color:#9ca3af;font-size:13px;line-height:1.6}
+.price{font-size:22px;font-weight:900;margin:10px 0 2px;color:#FFD700}
+.price small{font-size:13px;color:#9ca3af;font-weight:400}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btn-wa{flex:2;text-align:center;background:#9333EA;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:800}
+.btn-wa.deja{background:#95a5a6!important;pointer-events:none}
+.btn-call{flex:1;text-align:center;background:#16a34a;color:#fff;padding:12px;border-radius:10px;text-decoration:none}
+.btn-share{flex:1;text-align:center;background:#374151;color:#fff;border:1px solid #4b5563;padding:12px;border-radius:10px;cursor:pointer}
+.btn-del{width:100%;background:transparent;color:#f87171;border:1px dashed #7f1d1d;padding:10px;border-radius:10px;margin-top:10px;cursor:pointer}
+.form{background:#1f2937;color:#fff;margin:12px;padding:16px;border-radius:16px;display:none;border:1px solid #374151}
+.form h3{margin-top:0}
+.form input,.form select,.form textarea{width:100%;padding:12px;margin-bottom:10px;border:1px solid #374151;border-radius:10px;background:#111827;color:#fff}
+.footer{text-align:center;padding:20px;color:#9ca3af;font-size:12px;line-height:1.6}
+.empty{text-align:center;padding:30px;color:#9ca3af}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;border-top:1px solid #374151;padding:10px;z-index:20}
+.nav button{flex:1;border:0;background:none;font-size:13px;font-weight:700;cursor:pointer;color:#fff}
+.nav button.active{color:#FFD700}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KINSHASA <span>JOB ALARME</span> 🔔</div>
+<div class="sub">Les meilleures offres d'emploi à Kinshasa, en temps réel</div>
+<div class="phone">📞 +243 964 441 086</div>
+</header>
+<div class="stats">
+<div class="stat"><b id="count">3</b><span>Offres actives</span></div>
+<div class="stat"><b id="favCount">0</b><span>Favoris ❤️</span></div>
+<div class="stat"><b>24h/24</b><span>Réponse rapide</span></div>
+</div>
+<div class="actions">
+<button class="btn-y" onclick="toggleForm()">+ Publier une offre</button>
+<button class="btn-b" onclick="toggleForm()">➕ Publier (Admin)</button>
+</div>
+<div class="form" id="formBox">
+<h3>📝 Publier une offre</h3>
+<input id="titre" placeholder="Titre : ex: Vendeuse Boutique Gombe">
+<input id="entreprise" placeholder="Entreprise : ex: Boutique Gombe">
+<select id="categorie"><option>Vente</option><option>Transport</option><option>Restauration</option><option>Ménage</option><option>Sécurité</option><option>Autre</option></select>
+<input id="salaire" placeholder="Salaire : ex: 150">
+<input id="lieu" placeholder="Lieu : ex: Gombe, Kinshasa">
+<textarea id="desc" placeholder="Description du poste..."></textarea>
+<button class="btn-y" style="width:100%;padding:13px;border:0;border-radius:10px;font-weight:800" onclick="publier()">Publier l'offre ✅</button>
+</div>
+<div class="search-box">
+<input id="search" placeholder="🔍 Rechercher : chauffeur, vendeuse, serveuse..." oninput="render()">
+</div>
+<div class="filters" id="filters">
+<button class="active" onclick="setCat('Tous',this)">Tous</button>
+<button onclick="setCat('Vente',this)">🛍️ Vente</button>
+<button onclick="setCat('Transport',this)">🚕 Transport</button>
+<button onclick="setCat('Restauration',this)">🍽️ Restauration</button>
+<button onclick="setCat('Ménage',this)">🧹 Ménage</button>
+<button onclick="setCat('Sécurité',this)">🛡️ Sécurité</button>
+<button onclick="setCat('Favoris',this)">❤️ Favoris</button>
+</div>
+<div class="sort">
+<span id="resultText">3 offres trouvées</span>
+<select id="tri" onchange="render()"><option value="recent">Plus récentes</option><option value="salaire-desc">Salaire : élevé</option><option value="salaire-bas">Salaire : bas</option></select>
+</div>
+<div id="list"></div>
+<div class="footer">Ton site est réparé. Tous les boutons marchent.<br>KINSHASA JOB ALARME • WhatsApp +243 964 441 086<br>© 2026 - Kinshasa, RDC</div>
+<div class="nav">
+<button class="active" onclick="setCat('Tous',document.querySelector('.filters button'));window.scrollTo(0,0)">🏠 Accueil</button>
+<button onclick="toggleForm()">➕ Publier</button>
+<button onclick="setCat('Favoris',document.querySelectorAll('.filters button')[6])">❤️ Favoris</button>
+<button onclick="window.open('https://wa.me/243964441086?text='+encodeURIComponent('Bonjour Kinshasa Job Alarme, je veux publier une offre'),'_blank')">💬 WhatsApp</button>
+</div>
+<script>
+let cat='Tous';
+let favs=JSON.parse(localStorage.getItem('kja_favs')||'[]');
+let kjaApplied=JSON.parse(localStorage.getItem('kja_applied')||'[]');
+let offres=JSON.parse(localStorage.getItem('kja_offres')||'null')||[
+{titre:"Vendeuse Boutique Gombe",entreprise:"Boutique Gombe",categorie:"Vente",salaire:150,lieu:"Gombe, Kinshasa",desc:"Vendeuse pour boutique à Gombe. Accueil clients, vente, rangement. Expérience bienvenue, bonne présentation.",tag:"URGENT"},
+{titre:"Chauffeur Taxi - Taxi Kin",entreprise:"Taxi Kin",categorie:"Transport",salaire:200,lieu:"Kinshasa - Toutes communes",desc:"Chauffeur taxi avec permis de conduire valide. Connaissance de Kinshasa obligatoire.",tag:"NOUVEAU"},
+{titre:"Serveuse Restaurant - Resto Chez Nous",entreprise:"Resto Chez Nous",categorie:"Restauration",salaire:120,lieu:"Ma Campagne, Kinshasa",desc:"Serveuse souriante pour restaurant. Service rapide, propre. Logement possible.",tag:"DISPONIBLE"},
+{titre:"Ménage / Femme de Ménage",entreprise:"Particulier - Limete",categorie:"Ménage",salaire:100,lieu:"Limete, Kinshasa",desc:"Femme de ménage sérieuse pour maison à Limete. Cuisine + ménage, 6j/7.",tag:"DISPONIBLE"},
+{titre:"Agent de Sécurité Nuit",entreprise:"Sécurité Pro",categorie:"Sécurité",salaire:180,lieu:"Gombe, Kinshasa",desc:"Agent de sécurité pour immeuble à Gombe, nuit. Carte et expérience exigées.",tag:"URGENT"}
+];
+function save(){localStorage.setItem('kja_offres',JSON.stringify(offres));localStorage.setItem('kja_favs',JSON.stringify(favs))}
+function setCat(c,btn){cat=c;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render()}
+function toggleForm(){let f=document.getElementById('formBox');f.style.display=f.style.display=='block'?'none':'block';if(f.style.display=='block')window.scrollTo(0,100)}
+function publier(){let o={titre:document.getElementById('titre').value.trim(),entreprise:document.getElementById('entreprise').value.trim(),categorie:document.getElementById('categorie').value,salaire:parseInt(document.getElementById('salaire').value)||0,lieu:document.getElementById('lieu').value.trim()||'Kinshasa',desc:document.getElementById('desc').value.trim()||'Contactez pour plus de détails.',tag:'NOUVEAU'};if(!o.titre||!o.entreprise){alert('Remplis le titre et l’entreprise');return}offres.unshift(o);save();render();document.getElementById('formBox').style.display='none';alert('✅ Offre publiée !')}
+function toggleFav(t){let i=favs.indexOf(t);if(i>=0)favs.splice(i,1);else favs.push(t);save();render()}
+function supprimer(i){if(confirm('Supprimer cette offre ? (Admin)')){let t=offres[i].titre;offres.splice(i,1);favs=favs.filter(f=>f!==t);save();render()}}
+function partager(o){let txt='🔥 Offre Kinshasa Job Alarme : '+o.titre+' - '+o.salaire+'$ - '+o.lieu+'\n👉 https://kin-job-alarme66.netlify.app/\n📞 +243 964 441 086';if(navigator.share){navigator.share({title:o.titre,text:txt})}else{prompt('Copie ce message :',txt)}}
+function postuler(titre,el){
+if(kjaApplied.includes(titre)){return false;}
+kjaApplied.push(titre);localStorage.setItem('kja_applied',JSON.stringify(kjaApplied));
+el.classList.add('deja');el.innerText='✅ Déjà postulé';
+return true;
+}
+function render(){
+let q=(document.getElementById('search').value||'').toLowerCase();
+let tri=document.getElementById('tri').value;
+let filt=offres.filter(o=>{
+if(cat=='Favoris')return favs.includes(o.titre);
+if(cat!=='Tous'&&o.categorie!==cat)return false;
+return (o.titre+' '+o.entreprise+' '+o.lieu).toLowerCase().includes(q);
+});
+if(tri=='salaire-desc')filt.sort((a,b)=>b.salaire-a.salaire);
+if(tri=='salaire-bas')filt.sort((a,b)=>a.salaire-b.salaire);
+document.getElementById('count').textContent=offres.length;
+document.getElementById('favCount').textContent=favs.length;
+document.getElementById('resultText').textContent=filt.length+' offres trouvées';
+let list=document.getElementById('list');list.innerHTML='';
+if(!filt.length){list.innerHTML='<div class="empty">Aucune offre pour le moment.<br>Appuie sur + Publier une offre !</div>';return}
+filt.forEach(o=>{
+let idx=offres.indexOf(o);
+let isFav=favs.includes(o.titre);
+let deja=kjaApplied.includes(o.titre);
+let msg=encodeURIComponent('Bonjour, je postule pour : '+o.titre+' chez '+o.entreprise+' ('+o.salaire+'$) - vu sur Kinshasa Job Alarme');
+list.innerHTML+=`<div class="card"><div class="card-top"></div><div class="card-body"><div class="top-row"><h3>${o.titre}</h3><button class="heart" onclick="toggleFav('${o.titre.replace(/'/g,"")}')">${isFav?'❤️':'🤍'}</button></div><span class="badge">✅ Disponible</span> <span class="badge badge2">🔥 ${o.tag}</span><div class="meta">🏢 ${o.entreprise} • ${o.categorie}<br>📍 ${o.lieu}</div><div class="price">${o.salaire}$ <small>/ mois</small></div><p style="color:#d1d5db;font-size:14px;line-height:1.5">${o.desc}</p><div class="btns"><a class="btn-wa ${deja?'deja':''}" href="https://wa.me/243964441086?text=${msg}" target="_blank" onclick="return postuler('${o.titre.replace(/'/g,"")}',this)">${deja?'✅ Déjà postulé':'📲 Postuler sur WhatsApp'}</a><a class="btn-call" href="tel:+243964441086">📞 Appeler</a></div><div class="btns"><button class="btn-share" onclick='partager(${JSON.stringify(o).replace(/'/g,"")})'>↗️ Partager</button><button class="btn-share" onclick="toggleFav('${o.titre.replace(/'/g,"")}')">${isFav?'❤️ Sauvegardé':'🤍 Sauvegarder'}</button></div><button class="btn-del" onclick="supprimer(${idx})">🗑️ Supprimer (Admin)</button></div></div>`;
+});
+}
+render();
+</script>
+</body>
+</html>
