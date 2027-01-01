@@ -366,4 +366,52 @@ window.open('https://wa.me/243964441086?text='+encodeURIComponent(msg));
 .notifbar{bottom:110px !important}
 .offers-bar{bottom:55px !important}
 
-</style><script>function getCarte(el){let c=el;for(let i=0;i<6&&c.parentElement;i++){c=c.parentElement;if(c.textContent.length>100)return c;}return c;}function getCle(el){let t=getCarte(el).textContent.replace(el.textContent,'').slice(0,100);return 'kja_'+t.replace(/[^a-zA-Z0-9]/g,'_').slice(0,50);}function maj(){document.querySelectorAll('*').forEach((b)=>{if(b.textContent.includes('Postuler')&&b.children.length===0||b.tagName==='BUTTON'&&b.textContent.includes('Postuler')){let cle=getCle(b);if(localStorage.getItem(cle)){b.style.setProperty('background-image','none','important');b.style.setProperty('background-color','#95a5a6','important');b.style.setProperty('color','white','important');b.style.setProperty('pointer-events','none','important');b.textContent='Déjà postulé via KJA';}else{b.style.setProperty('background-image','none','important');b.style.setProperty('background-color','#8e44ad','important');b.style.setProperty('color','white','important');}}}}maj();setInterval(maj,300);document.addEventListener('click',function(e){let b=e.target.closest('button,a,div,span');if(!b)return;if(b.textContent.includes('Postuler')){localStorage.setItem(getCle(b),'1');}},true);</script></body>
+<style>
+.notifbar{bottom:110px !important}
+.offers-bar{bottom:55px !important}
+</style>
+
+<script>
+// CORRECTION BOUTON DEJA POSTULE - KJA
+let kjaApplied = JSON.parse(localStorage.getItem('kja_applied') || '[]');
+
+function kjaMajBouton(){
+  document.querySelectorAll('a.wa').forEach(function(a){
+    let card = a.closest('.card');
+    let poste = card ? card.querySelector('h3').innerText.trim() : a.href;
+    if(kjaApplied.includes(poste)){
+      a.style.setProperty('background-color','#95a5a6','important');
+      a.style.setProperty('background-image','none','important');
+      a.style.setProperty('color','white','important');
+      a.style.setProperty('pointer-events','none','important');
+      a.innerText = '✅ Déjà postulé';
+    } else {
+      a.style.setProperty('background-color','#9333EA','important');
+      a.style.setProperty('background-image','none','important');
+      a.style.setProperty('color','white','important');
+      a.style.setProperty('pointer-events','auto','important');
+      if(a.innerText.includes('Déjà')) a.innerText = '📲 Postuler via KJA';
+    }
+  });
+}
+setInterval(kjaMajBouton, 500);
+
+document.addEventListener('click', function(e){
+  let a = e.target.closest('a.wa');
+  if(!a) return;
+  let card = a.closest('.card');
+  let poste = card ? card.querySelector('h3').innerText.trim() : '';
+  if(!poste) return;
+  if(kjaApplied.includes(poste)){
+    e.preventDefault();
+    return;
+  }
+  if(!kjaApplied.includes(poste)){
+    kjaApplied.push(poste);
+    localStorage.setItem('kja_applied', JSON.stringify(kjaApplied));
+  }
+  kjaMajBouton();
+}, true);
+</script>
+</body>
+</html>
