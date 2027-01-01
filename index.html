@@ -7,12 +7,11 @@
 *{box-sizing:border-box;font-family:Arial}
 body{margin:0;background:#111827;color:#fff;padding-bottom:85px}
 body.light{background:#fff;color:#111}
-body.light .card,body.light .stat,body.light .form{ background:#F9FAFB;color:#111;border-color:#E5E7EB}
-body.light .search-box input,body.light .form input,body.light .form select,body.light .form textarea{ background:#fff;color:#111;border-color:#E5E7EB}
+body.light .card,body.light .stat,body.light .form{background:#F9FAFB;color:#111;border-color:#E5E7EB}
+body.light .search-box input,body.light .form input,body.light .form select,body.light .form textarea{background:#fff;color:#111;border-color:#E5E7EB}
 body.light .meta{color:#666}
 body.light .card p{color:#333!important}
-body.light header,body.light .nav{ background:#fff;color:#111}
-/* === FOND NOIR : boutons = GRIS UN PEU SOMBRE #4B5563 === */
+body.light header,body.light .nav{background:#fff;color:#111}
 .btn-b{background:#4B5563!important;color:#fff!important;border:0!important}
 .btn-emp{width:100%;margin-top:10px;padding:12px;background:#4B5563!important;color:#fff!important;border:0!important;border-radius:10px;font-weight:800}
 .filters button{white-space:nowrap;padding:9px 14px;border:0;background:#4B5563!important;color:#fff!important;border-radius:20px}
@@ -21,7 +20,6 @@ body.light header,body.light .nav{ background:#fff;color:#111}
 .close-x{font-size:22px;background:#4B5563!important;color:#fff!important;border-radius:8px;padding:0 8px;cursor:pointer;border:0}
 .set-item .ic{width:36px;height:36px;border-radius:50%;background:#4B5563!important;color:#fff!important;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
 .nav button{flex:1;border:0;background:#4B5563!important;color:#fff!important;font-weight:700;border-radius:10px;margin:0 3px;padding:10px 0}
-/* === FOND BLANC : boutons = BLANC UN PEU GRIS #E5E7EB === */
 body.light .btn-b{background:#E5E7EB!important;color:#111!important;border:0!important}
 body.light .btn-emp{background:#E5E7EB!important;color:#111!important;border:0!important}
 body.light .filters button{background:#E5E7EB!important;color:#111!important;border:0!important}
@@ -73,10 +71,37 @@ body.light .set-item span{color:#666}
 <div class="set-item" onclick="alert('Langue : Français (Kinshasa) 🇨🇩')"><div class="ic">🌍</div><div><b>Langue</b><span>Français</span></div><div class="arrow">›</div></div>
 <div class="hr"></div>
 <div class="set-item" onclick="shareApp()"><div class="ic">📤</div><div><b>Partager l'application</b><span>Envoyer à un ami</span></div><div class="arrow">›</div></div>
-<div class="set-item" onclick="alert('KINSHASA JOB ALARME v60\nPar Saintpaul Mavinga\nKinshasa, RDC 🇨🇩\nWhatsApp : +243 964 441 086')"><div class="ic">ℹ️</div><div><b>À propos</b><span>Version, aide, contact</span></div><div class="arrow">›</div></div>
+<div class="set-item" onclick="alert('KINSHASA JOB ALARME v61\nPar Saintpaul Mavinga\nKinshasa, RDC 🇨🇩\nWhatsApp : +243 964 441 086')"><div class="ic">ℹ️</div><div><b>À propos</b><span>Version, aide, contact</span></div><div class="arrow">›</div></div>
 <div class="set-item" onclick="alert('Support : WhatsApp +243 964 441 086\nOn te répond en moins de 1h.')"><div class="ic">💬</div><div><b>Aide & Support</b><span>Nous contacter</span></div><div class="arrow">›</div></div>
 <div class="hr"></div>
 <div class="set-item" onclick="closeApp()"><div class="ic">🚪</div><div><b>Fermer l'application</b><span>Quitter KJA</span></div><div class="arrow">›</div></div>
 <div class="set-item" onclick="uninstallApp()"><div class="ic">🗑️</div><div><b style='color:#EF4444'>Désinstaller l'application</b><span>Supprimer de ton téléphone</span></div><div class="arrow">›</div></div>
 </div>
-<div class="stats"><div class="stat"><b id="count">0</b><span>Offres actives</span></div><div class="stat"><b id="favCount">0</b><span>Favoris ❤️</span></div><div class
+<div class="stats"><div class="stat"><b id="count">0</b><span>Offres actives</span></div><div class="stat"><b id="favCount">0</b><span>Favoris ❤️</span></div><div class="stat"><b>24h/24</b><span>Réponse rapide</span></div></div>
+<div class="actions"><button class="btn-y" onclick="toggleForm()">+ Publier une offre</button><button class="btn-b" onclick="toggleForm()">➕ Publier (Admin)</button></div>
+<div class="form" id="formBox"><h3>📝 Publier une offre</h3><input id="titre" placeholder="Titre ex: Vendeuse Boutique Gombe"><input id="entreprise" placeholder="Entreprise"><select id="categorie"><option>Vente</option><option>Transport</option><option>Restauration</option><option>Ménage</option><option>Sécurité</option><option>International</option><option>Autre</option></select><input id="salaire" placeholder="Salaire ex: 150$"><input id="lieu" placeholder="Lieu ex: Gombe, Kinshasa"><textarea id="desc" placeholder="Description"></textarea><button class="btn-y" style="width:100%;padding:13px;border:0;border-radius:10px;font-weight:800" onclick="publier()">Publier l'offre ✅</button></div>
+<div class="search-box"><input id="search" placeholder="🔍 Rechercher : chauffeur, vendeuse..." oninput="render()"></div>
+<div class="filters"><button class="active" onclick="setCat('Tous',this)">Tous</button><button onclick="setCat('Vente',this)">🛍️ Vente</button><button onclick="setCat('Transport',this)">🚕 Transport</button><button onclick="setCat('Restauration',this)">🍽️ Restauration</button><button onclick="setCat('Ménage',this)">🧹 Ménage</button><button onclick="setCat('Sécurité',this)">🛡️ Sécurité</button><button onclick="setCat('International',this)">🌍 International</button><button onclick="setCat('Favoris',this)">❤️ Favoris</button></div>
+<div class="inter"><h3>🌍 Nouvelles offres ONG / ONU</h3><p style="margin:0;font-size:13px">Sites crédibles en ligne - Postule directement</p><div id="sites" style="display:none"><a href="https://reliefweb.int/jobs" target="_blank">🌍 ReliefWeb - Emplois ONG Congo</a><a href="https://careers.un.org" target="_blank">🇺🇳 UN Careers - Emplois ONU</a><a href="https://jobs.unicef.org" target="_blank">💙 UNICEF Jobs</a><a href="https://www.wfp.org/careers" target="_blank">🍲 PAM / WFP Jobs</a><a href="https://jobs.who.int" target="_blank">🏥 OMS / WHO Jobs</a></div><button onclick="let s=document.getElementById('sites');s.style.display=s.style.display=='none'?'block':'none'" style="margin-top:10px;background:#FFD700;color:#000;border:0;padding:10px 16px;border-radius:20px;font-weight:800">Voir les sites 👁️</button></div>
+<div id="list"><p style="text-align:center">Chargement...</p></div>
+<div class="nav"><button onclick="window.scrollTo(0,0)">🏠 Accueil</button><button onclick="toggleForm()">➕ Publier</button><button onclick="setCat('Favoris',document.querySelectorAll('.filters button')[7])">❤️ Favoris</button><button onclick="window.open('https://wa.me/243964441086')">💬 WhatsApp</button></div>
+<script>
+const db=window.supabase.createClient('https://dxevvxkvxutehfxstjpt.supabase.co','sb_publishable_o_AKN6e4OfuhV3e9hUmjqQ_KwsWAAWj');
+let offres=[],cat='Tous',favs=JSON.parse(localStorage.getItem('favs')||'[]'),kjaApplied=JSON.parse(localStorage.getItem('kja_applied')||'[]');
+function applyTheme(){let t=localStorage.getItem('kja_theme')||'dark';document.body.classList.toggle('light',t=='light');document.getElementById('themeLabel').textContent=t=='light'?'Clair':'Sombre'}applyTheme();
+function openMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').style.display='block'}
+function closeMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').style.display='none'}
+function toggleTheme(){let t=localStorage.getItem('kja_theme')||'dark';localStorage.setItem('kja_theme',t=='dark'?'light':'dark');applyTheme()}
+function toggleNotif(){let n=document.getElementById('notifLabel');n.textContent=n.textContent=='Activées'?'Désactivées':'Activées';alert('Notifications : '+n.textContent)}
+function shareApp(){let u=location.href;if(navigator.share)navigator.share({title:'KINSHASA JOB ALARME',url:u});else{prompt('Copie ce lien et envoie à un ami :',u)}}
+function closeApp(){if(confirm('Fermer l’application ?')){closeMenu();window.close();alert('Tu peux fermer l’onglet en haut, ou appuyer sur retour.')}} 
+function uninstallApp(){if(confirm('Désinstaller KJA ?\n\nSi tu l’as installée sur ton écran d’accueil :\n1. Reste appuyé sur l’icône KJA\n2. Appuie sur Désinstaller / Supprimer')){alert('Pour désinstaller : reste appuyé sur l’icône KJA sur ton écran d’accueil, puis Désinstaller.')}}
+function toggleForm(){let f=document.getElementById('formBox');f.style.display=f.style.display=='block'?'none':'block'}
+function setCat(c,b){cat=c;document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');render()}
+async function charger(){const {data,error}=await db.from('jobs').select('*').order('created_at',{ascending:false});if(error){document.getElementById('list').innerHTML='Erreur: '+error.message;return}offres=data;render()}
+function render(){let q=document.getElementById('search').value.toLowerCase();let f=offres.filter(o=>{if(cat=='Favoris')return favs.includes(o.id);if(cat!='Tous'&&o.cat!=cat)return false;return ((o.titre||'')+(o.entreprise||'')+(o.commune||'')).toLowerCase().includes(q)});document.getElementById('count').textContent=offres.length;document.getElementById('favCount').textContent=favs.length;let l=document.getElementById('list');l.innerHTML=f.length?f.map(o=>{let deja=kjaApplied.includes((o.titre||'').trim());let isInt=o.cat=='International';return `<div class="card"><div class="card-top" style="background:${isInt?'#2563EB':'#FFD700'}"></div><div class="card-body"><h3 style="margin:0">${o.titre||''}</h3><span class="${isInt?'badge-int':'badge'}">${isInt?'🌍 International • Disponible':'✅ Disponible'}</span><div class="meta">🏢 ${o.entreprise||''} • ${o.cat||''}<br>📍 ${o.commune||'Kinshasa'}</div><div class="price">${o.salaire||''}</div><p style="color:#d1d5db">${o.description||''}</p><div class="btns"><a class="btn-wa ${deja?'deja':''}" data-poste="${(o.titre||'').replace(/"/g,'')}" href="https://wa.me/243964441086?text=${encodeURIComponent('Bonjour KJA, je postule pour: '+o.titre)}">${deja?'✅ Déjà postulé':'📲 Postuler via KJA'}</a><a class="btn-call" href="tel:+243964441086">📞 KJA</a></div><button class="btn-emp" onclick="employeur('${(o.titre||'').replace(/'/g,'')}')">👔 Employeur : avoir le numéro des candidats</button></div></div>`}).join(''):'<p style="text-align:center;padding:30px">Aucune offre ici.<br>Appuie sur + Publier</p>'}
+function employeur(p){alert('Pour avoir le numéro des candidats, payez 5 000 FC ou 2 $ par M-Pesa au 081 146 7424, puis envoyez la preuve sur WhatsApp au 096 444 1086.');window.open('https://wa.me/243964441086?text='+encodeURIComponent('Bonjour KJA, je suis employeur pour : '+p)) }
+async function publier(){if(!document.getElementById('titre').value){alert('Mets le poste');return}const {error}=await db.from('jobs').insert({titre:document.getElementById('titre').value,entreprise:document.getElementById('entreprise').value,cat:document.getElementById('categorie').value,salaire:document.getElementById('salaire').value,commune:document.getElementById('lieu').value,description:document.getElementById('desc').value});if(error)alert(error.message);else{alert('Offre publiée ✅');document.getElementById('formBox').style.display='none';charger()}}
+document.addEventListener('click',function(e){let a=e.target.closest('a.btn-wa');if(!a)return;let poste=a.dataset.poste||'';if(kjaApplied.includes(poste)){e.preventDefault();return}kjaApplied.push(poste);localStorage.setItem('kja_applied',JSON.stringify(kjaApplied));a.classList.add('deja');a.innerText='✅ Déjà postulé'},true);
+charger();
+</script></body></html>
